@@ -16,9 +16,11 @@ jobs:
         env:
           DMM_API_ID: ${{ secrets.DMM_API_ID }}
           DMM_AFFILIATE_ID: ${{ secrets.DMM_AFFILIATE_ID }}
+          FANZA_SEARCH_KEYWORDS: "乳首開発"
+          FANZA_SEARCH_LIMIT: "30"
       - run: |
           git config user.name "price-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data.json
-          git diff --staged --quiet || git commit -m "update prices"
+          git add data.json works.json
+          git diff --staged --quiet || git commit -m "update prices and discovered works"
           git push
